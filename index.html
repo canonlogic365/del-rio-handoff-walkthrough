@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del Rio Handoff Walkthrough</title>
+<meta name="description" content="A 3-minute interactive visual: Drop it, Check it. Practice copy with placeholders only.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23f59e0b%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-size=%2732%27 font-family=%27Arial%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%230f172a%27%3EDR%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">DR</span>
+    <div>
+      <h1>Del Rio Handoff Walkthrough</h1>
+      <p>3-minute visual. Practice copy: placeholders only, no real data.</p>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#split">Split</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#opsec-pilot">OPSEC &amp; Monday</a>
+  </nav>
+  <div class="controls">
+    <button type="button" id="btn-tour" class="btn btn-primary">Start Guided Tour</button>
+    <button type="button" id="btn-help" class="btn btn-ghost" aria-pressed="true">First-Click Help: ON</button>
+    <button type="button" id="btn-reset" class="btn btn-ghost">Reset for Monday Demo</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- SECTION 1 -->
+  <section id="split" class="panel panel-hero" aria-labelledby="split-h">
+    <p class="eyebrow">1. The split, at a glance</p>
+    <h2 id="split-h">You handle the floor. I handle the paperwork.</h2>
+    <div class="banner" role="note">
+      <span class="banner-text"><em>Del Rio only touches 2 boxes: Drop it and Check it.</em></span>
+      <span class="pills">
+        <span class="pill pill-amber"><b>1</b> Drop it</span>
+        <span class="pill pill-amber"><b>3</b> Check it</span>
+      </span>
+    </div>
+    <div class="split-grid">
+      <article class="role role-ops">
+        <header>
+          <h3>Del Rio</h3>
+          <span class="role-tag tag-amber">In-Person Ops</span>
+        </header>
+        <ul class="tick-list">
+          <li>Runs drivers training on the ground</li>
+          <li>Teaches and inspects in person</li>
+          <li>Takes on new duties as they come</li>
+          <li><b>Only 2 actions:</b> Drop it, Check it</li>
+        </ul>
+      </article>
+      <article class="role role-admin">
+        <header>
+          <h3>Katelyn</h3>
+          <span class="role-tag tag-blue">Remote Admin</span>
+        </header>
+        <ul class="tick-list">
+          <li>Builds LI / LEI packets</li>
+          <li>Drafts Ops Section tasking memos</li>
+          <li>Runs Soldier packets and STP outreach</li>
+          <li>Tracks the squad and files everything</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="pipeline-section" class="panel" aria-labelledby="pipe-h">
+    <p class="eyebrow">2. The 4-box pipeline</p>
+    <h2 id="pipe-h">Four private folders. Two are Del Rio's.</h2>
+    <p class="sub">These live in the shared space inside Army 365 / OneDrive (via AVD). Click any box.</p>
+
+    <div class="pipeline" id="pipeline" role="group" aria-label="Four-box pipeline">
+      <button type="button" class="stage stage-amber" id="stage-1" data-stage="1" data-help="box-1" aria-pressed="false">
+        <span class="badge badge-amber">Del Rio Action #1</span>
+        <span class="stage-num">Box 1</span>
+        <code class="stage-name">01_Drop_From_DelRio</code>
+        <span class="stage-hint">Drop it and walk away</span>
+        <span class="chip" id="stage1-queue" hidden></span>
+        <span class="token" aria-hidden="true">LI_LEI_Packet_Demo</span>
+      </button>
+      <button type="button" class="stage stage-blue" id="stage-2" data-stage="2" data-help="box-2" aria-pressed="false">
+        <span class="badge badge-blue">Katelyn Builds</span>
+        <span class="stage-num">Box 2</span>
+        <code class="stage-name">02_Katelyn_Working</code>
+        <span class="stage-hint">Packets and memos get built</span>
+        <span class="token" aria-hidden="true">LI_LEI_Packet_Demo</span>
+      </button>
+      <button type="button" class="stage stage-amber" id="stage-3" data-stage="3" data-help="box-3" aria-pressed="false">
+        <span class="badge badge-amber">Del Rio Action #2</span>
+        <span class="stage-num">Box 3</span>
+        <code class="stage-name">03_Ready_For_DelRio_Check</code>
+        <span class="stage-hint">60-second check</span>
+        <span class="token" aria-hidden="true">LI_LEI_Packet_Demo</span>
+      </button>
+      <button type="button" class="stage stage-green" id="stage-4" data-stage="4" data-help="box-4" aria-pressed="false">
+        <span class="badge badge-green">Logged &amp; Done</span>
+        <span class="stage-num">Box 4</span>
+        <code class="stage-name">04_Submitted_Archive</code>
+        <span class="stage-hint">Submitted and filed</span>
+        <span class="token" aria-hidden="true">LI_LEI_Packet_Demo</span>
+      </button>
+    </div>
+
+    <div class="sim-bar">
+      <button type="button" id="btn-sim" class="btn btn-primary btn-lg" data-help="sim">Simulate a Packet Moving Through All 4 Boxes</button>
+      <p id="sim-status" class="sim-status" aria-live="polite">Press the button to watch one sample packet travel Box 1 to Box 4.</p>
+    </div>
+
+    <div id="stage-detail" class="detail" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="workflows" class="panel" aria-labelledby="wf-h">
+    <p class="eyebrow">3. The 4 core workflows</p>
+    <h2 id="wf-h">Everything Katelyn builds fits the same pipeline.</h2>
+    <p class="sub">Pick a card to preview it. Anything new from Del Rio just goes in Box 1.</p>
+
+    <div class="wf-grid" id="workflow-grid" role="group" aria-label="Workflows">
+      <button type="button" class="wf-card" data-wf="li" data-help="wf-li" aria-pressed="false">
+        <span class="wf-icon" aria-hidden="true">1</span>
+        <span class="wf-title">LI / LEI &amp; Drivers Training Packets</span>
+        <span class="wf-sub">GEARS checklist + blank packet folder</span>
+      </button>
+      <button type="button" class="wf-card" data-wf="memo" data-help="wf-memo" aria-pressed="false">
+        <span class="wf-icon" aria-hidden="true">2</span>
+        <span class="wf-title">Ops Section Tasking Memos</span>
+        <span class="wf-sub">AR 25-50 placeholder memo</span>
+      </button>
+      <button type="button" class="wf-card" data-wf="soldier" data-help="wf-soldier" aria-pressed="false">
+        <span class="wf-icon" aria-hidden="true">3</span>
+        <span class="wf-title">Soldier Packets &amp; IPPS-A STP Outreach</span>
+        <span class="wf-sub">Checklist + copy-ready message</span>
+      </button>
+      <button type="button" class="wf-card wf-card-new" data-wf="new" data-help="wf-new" aria-pressed="false">
+        <span class="wf-icon" aria-hidden="true">+</span>
+        <span class="wf-title">New Program Drop</span>
+        <span class="wf-sub">Something new? Drop it in Box 1</span>
+      </button>
+    </div>
+
+    <div id="wf-panel" class="detail wf-panel" aria-live="polite">
+      <p class="empty">Pick a workflow card above to preview it here.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="opsec-pilot" class="panel" aria-labelledby="ops-h">
+    <p class="eyebrow">4. OPSEC / CUI boundary and Monday test</p>
+    <h2 id="ops-h">Real data stays inside Army 365. Always.</h2>
+
+    <div id="opsec-zone">
+    <div class="opsec-grid" id="opsec-grid">
+      <article class="opsec-card opsec-green" data-help="opsec" tabindex="0" aria-label="Inside Army 365 and AVD only">
+        <header>
+          <span class="opsec-flag flag-green">Inside Army 365 / AVD Only</span>
+          <p>Real data lives here and nowhere else.</p>
+        </header>
+        <ul>
+          <li>Real Soldier PII</li>
+          <li>STPs</li>
+          <li>GEARS screenshots</li>
+          <li>Movement dates</li>
+          <li>Vehicle counts</li>
+          <li>Unit taskings</li>
+        </ul>
+      </article>
+      <article class="opsec-card opsec-red" data-help="opsec" tabindex="0" aria-label="Personal and offline tools only">
+        <header>
+          <span class="opsec-flag flag-red">Personal / Offline Tools Only</span>
+          <p>Placeholders only. Never real data.</p>
+        </header>
+        <ul>
+          <li>Blank checklists</li>
+          <li>AR 25-50 placeholder templates</li>
+          <li>Generic SOPs</li>
+          <li>This walkthrough</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="pilot">
+      <h3>Monday 1-Item Test: pick one real item to start with</h3>
+      <p class="sub">One item only. No homework, no migration.</p>
+      <div class="pilot-grid" id="pilot-grid" role="group" aria-label="Pilot items">
+        <button type="button" class="pilot-card" data-pilot="li" data-help="pilot-li" aria-pressed="false">
+          <span class="pilot-num">A</span>
+          <span class="pilot-title">1 LI / LEI Packet</span>
+          <span class="pilot-sub">Get one more instructor certified</span>
+        </button>
+        <button type="button" class="pilot-card" data-pilot="memo" data-help="pilot-memo" aria-pressed="false">
+          <span class="pilot-num">B</span>
+          <span class="pilot-title">1 Ops Section Memo</span>
+          <span class="pilot-sub">One support request, start to finish</span>
+        </button>
+        <button type="button" class="pilot-card" data-pilot="drivers" data-help="pilot-drivers" aria-pressed="false">
+          <span class="pilot-num">C</span>
+          <span class="pilot-title">1 Drivers Training Packet</span>
+          <span class="pilot-sub">One packet off Del Rio's plate</span>
+        </button>
+      </div>
+    </div>
+    </div>
+    <div id="pilot-plan" class="detail pilot-plan" aria-live="polite" hidden></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Practice tool. Placeholders only. Everything here runs in this browser: nothing is sent anywhere.</p>
+</footer>
+
+<!-- First-click popover -->
+<div id="help-backdrop" class="help-backdrop" hidden></div>
+<div id="help-pop" class="help-pop" role="dialog" aria-modal="false" aria-labelledby="help-title" hidden>
+  <p class="help-kicker">First time here</p>
+  <h4 id="help-title"></h4>
+  <p class="help-row"><b>What this does:</b> <span id="help-what"></span></p>
+  <p class="help-row"><b>Try using it for:</b> <span id="help-try"></span></p>
+  <button type="button" id="help-ok" class="btn btn-primary btn-sm">Got it</button>
+</div>
+
+<!-- Guided tour -->
+<div id="tour-root" class="tour-root" hidden>
+  <div class="tour-blocker" id="tour-blocker"></div>
+  <div class="tour-spot" id="tour-spot"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+    <div class="tour-cols">
+      <div class="tour-left">
+        <div class="tour-top">
+          <span class="tour-step" id="tour-step">Step 1 of 6</span>
+          <span class="tour-keys">Keys: Left / Right arrows, Esc to skip</span>
+        </div>
+        <h4 id="tour-title"></h4>
+        <p class="tour-row"><b>Where you are:</b> <span id="tour-where"></span></p>
+        <p class="tour-row"><b>What it does:</b> <span id="tour-what"></span></p>
+      </div>
+      <div class="tour-right">
+        <p class="tour-row tour-next"><b>Do this next:</b> <span id="tour-next"></span></p>
+        <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+        <div class="tour-actions">
+          <button type="button" class="link-btn" id="tour-skip">Skip</button>
+          <span class="tour-nav">
+            <button type="button" class="btn btn-ghost btn-sm" id="tour-back">Back</button>
+            <button type="button" class="btn btn-primary btn-sm" id="tour-next-btn">Next</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
