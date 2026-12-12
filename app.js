@@ -95,27 +95,27 @@
     },
     2: {
       title: 'Box 2: 02_Katelyn_Working', badge: 'Katelyn Builds', owner: 'Katelyn',
-      goes: 'Katelyn builds the LI / LEI packet, Ops memo, or Soldier packet here.',
-      files: ['LI_LEI_Packet_[SOLDIER_NAME]_DRAFT', 'MEMO_[REQUESTING_UNIT]_[VEHICLE_TYPE]_DRAFT', 'STP_Request_Tracker'],
+      goes: 'Katelyn builds the LI / LE packet, Ops memo, or Soldier packet here.',
+      files: ['LI_LE_Packet_[SOLDIER_NAME]_DRAFT', 'MEMO_[REQUESTING_UNIT]_[VEHICLE_TYPE]_DRAFT', 'STP_Request_Tracker'],
       next: 'When the draft is complete, Katelyn moves it to Box 3 for the check.'
     },
     3: {
       title: 'Box 3: 03_Ready_For_DelRio_Check', badge: 'Del Rio Action #2', owner: 'Del Rio',
       goes: 'Finished drafts waiting for a 60-second sanity check before GEARS or Teams.',
-      files: ['LI_LEI_Packet_[SOLDIER_NAME]_READY', 'MEMO_[REQUESTING_UNIT]_[VEHICLE_TYPE]_READY'],
+      files: ['LI_LE_Packet_[SOLDIER_NAME]_READY', 'MEMO_[REQUESTING_UNIT]_[VEHICLE_TYPE]_READY'],
       next: 'Del Rio checks names, dates, and counts. Good: Katelyn submits. Needs a fix: note it and it goes back to Box 2.'
     },
     4: {
       title: 'Box 4: 04_Submitted_Archive', badge: 'Logged & Done', owner: 'Katelyn',
       goes: 'Everything that has been submitted, logged, and filed.',
-      files: ['LI_LEI_Packet_[SOLDIER_NAME]_SUBMITTED_[DATES]', 'MEMO_[REQUESTING_UNIT]_SENT_[DATES]'],
+      files: ['LI_LE_Packet_[SOLDIER_NAME]_SUBMITTED_[DATES]', 'MEMO_[REQUESTING_UNIT]_SENT_[DATES]'],
       next: 'Nothing. Del Rio can look here any time to see what is done.'
     }
   };
   var BADGE_CLASS = { 1: 'badge-amber', 2: 'badge-blue', 3: 'badge-amber', 4: 'badge-green' };
 
   var SIM_CAPTIONS = [
-    'Box 1: Del Rio drops LI_LEI_Packet_Demo (raw request) and walks away.',
+    'Box 1: Del Rio drops LI_LE_Packet_Demo (raw request) and walks away.',
     'Box 2: Katelyn builds the packet remotely.',
     'Box 3: Del Rio does the 60-second check. Looks good.',
     'Box 4: Submitted and logged. Done.'
@@ -127,54 +127,99 @@
     'box-3': { title: 'Box 3: Check it', what: 'Shows the 60-second check Del Rio does before anything goes to GEARS or Teams.', tryIt: 'Open it to see exactly what to check: names, dates, counts.' },
     'box-4': { title: 'Box 4: Logged and done', what: 'Shows where finished and submitted work is archived.', tryIt: 'Open it to see how Del Rio can look back at what is already done.' },
     'sim': { title: 'Simulate a packet', what: 'Animates one sample packet moving from Box 1 to Box 4, with a caption at each stop.', tryIt: 'Press it once and watch who touches the packet at each box.' },
-    'wf-li': { title: 'LI / LEI and Drivers Training', what: 'Opens a checkable GEARS-style checklist and a blank packet folder layout.', tryIt: 'Tick off the steps for one made-up packet and watch the progress bar.' },
-    'wf-memo': { title: 'Ops Section Tasking Memos', what: 'Opens a memo with placeholders only and a button to copy the template.', tryIt: 'Copy the template, then paste it into a document inside Army 365 and fill it in there.' },
-    'wf-soldier': { title: 'Soldier Packets and STP Outreach', what: 'Opens a standard checklist and a ready-to-send message asking for an IPPS-A STP.', tryIt: 'Copy the outreach message and swap the placeholders when sending inside Army 365.' },
+    'wf-li': { title: 'LI / LE and Drivers Training', what: 'Opens the real AR 600-55 Appendix L packet checklist, the LI / LE prerequisites, and previews of DA Form 348 and DA Form 7931 with official download links.', tryIt: 'Tick off the 8 Appendix L items and watch the progress bar.' },
+    'wf-memo': { title: 'Ops Section Tasking Memos', what: 'Opens an AR 25-50 (Change 007) format memo with placeholders only and a button to copy the template.', tryIt: 'Copy the template, then paste it into a document inside Army 365 and fill it in there.' },
+    'wf-soldier': { title: 'Soldier Packets and STP Outreach', what: 'Opens a standard checklist and a ready-to-send message asking for an IPPS-A STP, with the 4 STP pull steps built in.', tryIt: 'Copy the outreach message and swap the placeholders when sending inside Army 365.' },
     'wf-new': { title: 'New Program Drop', what: 'Opens a mini form for dropping a brand-new duty into Box 1 without building a new process.', tryIt: 'Type a made-up program name, pick a routing system, and drop it.' },
     'drop-form': { title: 'New Program Drop form', what: 'Adds your entry to a demo queue on this page. It is a local browser demo, so nothing is sent.', tryIt: 'Enter a fake program like "Sample Training Program" and press Drop into Box 1.' },
-    'copy-memo': { title: 'Copy placeholder template', what: 'Copies the memo template with placeholders to your clipboard.', tryIt: 'Paste it into a blank document inside Army 365 and fill in the real details there.' },
+    'copy-memo': { title: 'Copy placeholder template', what: 'Copies the AR 25-50 format memo template with placeholders to your clipboard.', tryIt: 'Paste it into a blank document inside Army 365 and fill in the real details there.' },
     'copy-outreach': { title: 'Copy outreach message', what: 'Copies a short message asking a Soldier to send their STP from IPPS-A through Army 365.', tryIt: 'Paste into Teams and replace [SOLDIER_NAME] and [DATES].' },
     'opsec': { title: 'The OPSEC / CUI boundary', what: 'Splits what stays inside Army 365 / AVD from what personal or offline tools may hold.', tryIt: 'Before using any tool, ask: is this real data? If yes, it stays inside Army 365.' },
-    'pilot-li': { title: 'Pilot: 1 LI / LEI Packet', what: 'Builds a one-page plan for starting with a single LI / LEI packet.', tryIt: 'Pick this if there is one E-5 or above ready to be certified.' },
+    'pilot-li': { title: 'Pilot: 1 LI / LE Packet', what: 'Builds a one-page plan for starting with a single LI / LE packet.', tryIt: 'Pick this if there is one NCO (corporal and above) ready to be appointed.' },
     'pilot-memo': { title: 'Pilot: 1 Ops Section Memo', what: 'Builds a one-page plan for starting with a single tasking memo.', tryIt: 'Pick this if a support request is already waiting.' },
     'pilot-drivers': { title: 'Pilot: 1 Drivers Training Packet', what: 'Builds a one-page plan for starting with a single drivers training packet.', tryIt: 'Pick this if a packet is the thing Del Rio would most like off her plate.' }
   };
 
+
+  /* ---------- official forms (public Army Publishing Directorate links) ---------- */
+  var APD = {
+    da348: 'https://armypubs.army.mil/pub/eforms/DR_a/ARN44521-DA_FORM_348-101-EFILE-2.pdf',
+    da7931: 'https://armypubs.army.mil/pub/eforms/DR_a/ARN42792-DA_FORM_7931-000-EFILE-1.pdf',
+    da7932: 'https://armypubs.army.mil/pub/eforms/DR_a/ARN43542-DA_FORM_7932-100-EFILE-1.pdf',
+    da2404: 'https://armypubs.army.mil/pub/eforms/DR_a/ARN48109-DA_FORM_2404-100-EFILE-1.pdf',
+    da4856: 'https://armypubs.army.mil/pub/eforms/DR_a/ARN47456-DA_FORM_4856-200-EFILE-5.pdf',
+    ar600: 'https://armypubs.army.mil/epubs/DR_pubs/DR_a/ARN41373-AR_600-55-000-WEB-1.pdf',
+    ar25: 'https://armypubs.army.mil/epubs/dr_pubs/dr_a/arn42124-ar_25-50-007-web-13.pdf',
+    tc: 'https://armypubs.army.mil/epubs/DR_pubs/DR_a/pdf/web/tc21_305_20.pdf'
+  };
+  function formLink(url, label, xfa) {
+    return '<a class="form-link" href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="form-link-name">' + esc(label) + ' <span aria-hidden="true">&#8599;</span></span>' +
+      '<span class="form-badges">' + (xfa ? '<span class="xfa-badge">XFA PDF: Open in Adobe Acrobat Reader</span>' : '<span class="flat-badge">PDF: opens in any browser</span>') + '</span></a>';
+  }
+
   var WORKFLOWS = {
     li: {
-      title: 'LI / LEI & Drivers Training Packets',
+      title: 'LI / LE & Drivers Training Packets',
       checklist: [
-        'Confirm the candidate meets the unit requirement (E-5 or above)',
-        'Gather the required forms from the current checklist',
-        'Collect prerequisite records (inside Army 365 only)',
-        'Complete the course enrollment steps',
-        'Build the packet in the order the portal asks for it',
-        'Move it to Box 3 for the 60-second check',
-        'Submit in GEARS and move it to Box 4'
+        'Completed commander\'s interview from current organization (L-1a)',
+        'Photocopy of civilian driver\'s license (L-1b)',
+        'Copy of DA Form 348, Equipment Operator\'s Qualification Record (L-1c)',
+        'Original copies of examination score sheets offered at current organization (L-1d)',
+        'DA Form 7931 wheeled road-test score sheets: qualifications, annual check rides, refresher training (L-1e). Pass = 80% (68 of 84 tasks); PMCS must be GO first',
+        'MFR recording satisfactory training validation on mechanical and ground support equipment, if applicable (L-1f)',
+        'NVD training certificate or memorandum for record (L-1g)',
+        'Any other documents the local command requires (L-1h)'
       ],
-      tree: 'LI_LEI_Packet_[SOLDIER_NAME]/\n  01_Cover_Memo_[DATES].docx\n  02_Required_Forms/\n  03_Course_Records/\n  04_Routing_Notes.txt\n  05_Final_Check_Sign-off.txt'
+      prereq: [
+        'NCO, corporal (E-4) and above. An MOS-trained E-4 specialist who is the subject matter expert may be an exception for license instructor (para 4-1d(3))',
+        'Completed License Instructor and Examiner Course 920-F92 (DL) (para 4-1d(2), 4-1e(5))',
+        'Licensed to operate the vehicle or equipment (para 4-1d(4), 4-1e(4))',
+        'Appendix E selection criteria: a written test score of 80 or above "should be a minimum requirement" (para E-4)',
+        'Appointed in writing by the company commander (para 4-1d(1), 4-1e(1)). Local routing of that appointment packet is where the unit GEARS steps come in'
+      ],
+      tree: 'Drivers_Training_Packet_[SOLDIER_NAME]/   (AR 600-55, Appendix L)\n  01_Commanders_Interview\n  02_Civilian_License_Copy\n  03_DA_Form_348\n  04_Written_Exam_Score_Sheets\n  05_DA_Form_7931_Road_Test_Score_Sheets\n  06_MFR_Mechanical_GSE_Validation (if applicable)\n  07_NVD_Certificate_or_MFR\n  08_Local_Command_Documents\nLI_LE_Appointment_[SOLDIER_NAME]/\n  01_Course_920-F92_Certificate\n  02_License_Copy\n  03_Commander_Appointment_Orders (unit template, CAC-gated)'
     },
     memo: {
       title: 'Ops Section Tasking Memos',
       template: [
         '[UNIT_LETTERHEAD]',
-        '[OFFICE_SYMBOL]                                        [DATES]',
+        '',
+        '                                                                       S: [SUSPENSE_DATE]',
+        '',
+        '[OFFICE_SYMBOL] ([ARIMS_RECORD_NUMBER])                                            [DATE]',
+        '',
         '',
         'MEMORANDUM FOR [REQUESTING_UNIT]',
         '',
         'SUBJECT: Request for Support, [TASK_NAME]',
         '',
+        '',
         '1. References. [REFERENCES]',
         '',
         '2. Purpose. Request [QUANTITY] x [VEHICLE_TYPE] and [QUANTITY] x [OPERATOR_ROLE] in support of [TASK_NAME].',
         '',
-        '3. Date and time. [DATES], [START_TIME] to [END_TIME].',
+        '3. Date and time. [DATES], [START_TIME] to [END_TIME] (military time, no "hours").',
         '',
         '4. Location. [LOCATION]',
         '',
-        '5. The point of contact for this request is the undersigned at [PHONE_OR_EMAIL].',
+        '5. The point of contact for this request is [POC_NAME] at [PHONE_OR_EMAIL].',
         '',
-        '                                        [SIGNATURE_BLOCK]'
+        '',
+        '[AUTHORITY_LINE, IF SIGNING FOR THE COMMANDER]',
+        '',
+        '',
+        '',
+        '',
+        '                                        [SIGNATURE_NAME, ALL CAPS]',
+        '                                        [GRADE], [BRANCH]',
+        '                                        [TITLE]',
+        '',
+        'Encl',
+        '[ENCLOSURE_TITLE]',
+        '',
+        'DISTRIBUTION:',
+        '[DISTRIBUTION_LIST]'
       ].join('\n')
     },
     soldier: {
@@ -184,22 +229,22 @@
         'Send the STP request through Army 365 (Teams or OneDrive)',
         'Set a due date ([DATES])',
         'Confirm the STP arrived in the private shared folder',
-        'Check the bio and packet items against the checklist',
+        'Check the bio (unit or NCOES format) and packet items against the checklist',
         'Move it to Box 3 for the 60-second check',
         'Log it in Box 4 when done'
       ],
-      message: 'Hi [SOLDIER_NAME], I am pulling packet items for [PROGRAM_NAME]. Please pull your Soldier Talent Profile (STP) from IPPS-A and send it through Army 365 (Teams or OneDrive), not personal email or text. I need it by [DATES]. Reply here if anything is unclear. Thank you.'
+      message: 'Hi [SOLDIER_NAME], I am pulling packet items for [PROGRAM_NAME]. Please pull your Soldier Talent Profile (STP) from IPPS-A and send it through Army 365 (Teams or OneDrive), not personal email or text. I need it by [DATES].\n\nHow to pull your STP:\n1. Log in at https://hr.ippsa.army.mil/ (CAC / EAMS-A).\n2. Click the "My Soldier Talent Profile" tile.\n3. Use Front / Back (upper left) to check both pages.\n4. Click Print (upper right), then Save as PDF.\n\nReply here if anything is unclear. Thank you.'
     }
   };
 
   var PILOTS = {
     li: {
-      title: '1 LI / LEI Packet', why: 'It is the work that frees Del Rio from being the only instructor and inspector.',
+      title: '1 LI / LE Packet', why: 'It is the work that frees Del Rio from being the only instructor and inspector.',
       steps: [
-        ['amber', 'Del Rio', 'Drops the request for one LI / LEI packet in Box 1.'],
+        ['amber', 'Del Rio', 'Drops the request for one LI / LE packet in Box 1.'],
         ['blue', 'Katelyn', 'Builds the packet in Box 2 using the checklist.'],
         ['amber', 'Del Rio', 'Does the 60-second check in Box 3.'],
-        ['green', 'Katelyn', 'Submits in GEARS and logs it in Box 4.']
+        ['green', 'Katelyn', 'Routes the appointment packet and logs it in Box 4.']
       ],
       success: 'Success looks like: one packet submitted, and Del Rio only spent two short moments on it.'
     },
@@ -244,7 +289,7 @@
       next: 'Press Next to see the 4 workflows.' },
     { target: '#workflow-grid', title: 'The 4 Workflows and New Program Drop',
       where: 'Section 3: the cards under "The 4 core workflows".',
-      what: 'LI / LEI packets, Ops memos, and Soldier packets all run through the same 4 boxes. Anything new from Del Rio goes in Box 1 with New Program Drop, so no new process is needed.',
+      what: 'LI / LE packets, Ops memos, and Soldier packets all run through the same 4 boxes. Anything new from Del Rio goes in Box 1 with New Program Drop, so no new process is needed.',
       next: 'Press Next to see the OPSEC split and the Monday test.' },
     { target: '#opsec-zone', title: 'OPSEC Split and the Monday 1-Item Test',
       where: 'Section 4, the last section.',
@@ -391,16 +436,64 @@
     var h = '';
     if (id === 'li') {
       var w = WORKFLOWS.li;
-      h = '<h3>' + esc(w.title) + '</h3><div class="wf-two"><div><p class="sec-h">GEARS step-by-step checklist (generic)</p>' + checklistHTML('li') +
-        '<p class="note">Generic placeholder steps. Always follow the current checklist shown inside the portal.</p></div>' +
-        '<div><p class="sec-h">Blank packet folder layout</p><pre class="tree">' + esc(w.tree) + '</pre></div></div>';
+      h = '<h3>' + esc(w.title) + ' <span class="cite">AR 600-55, 25 Apr 2025</span></h3>' +
+        '<div class="wf-two"><div><p class="sec-h">Operator\'s Training Packet checklist: AR 600-55, Appendix L</p>' + checklistHTML('li') +
+        '<p class="note">Wording follows Appendix L-1. Your unit\'s GEARS routing steps and any local documents still apply on top of this list.</p>' +
+        '<p class="sec-h" style="margin-top:18px">LI / LE candidate prerequisites: AR 600-55, para 4-1d and 4-1e</p><ul class="plain-list">' +
+        w.prereq.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+        '<div><p class="sec-h">Packet folder layout (mirrors Appendix L)</p><pre class="tree">' + esc(w.tree) + '</pre>' +
+        '<div class="inactive-note"><b>Heads up:</b> DA Form 6125 and DA Form 348-1 are inactive. Road tests now use DA Form 7931 (wheeled) or DA Form 7932 (tracked), and a full DA 348 gets a second DA 348 attached (AR 600-55 para 4-2b(8)).</div></div></div>' +
+        '<p class="sec-h" style="margin-top:22px">Form field preview (blank fields, no real data)</p>' +
+        '<div class="formprev-grid">' +
+        '<div class="formprev"><div class="formprev-head"><b>DA Form 348</b><span>Equipment Operator\'s Qualification Record (Except Aircraft), MAR 2025</span></div>' +
+        '<div class="fp-row"><span>Name (Last, First, Initial)</span><span>Permit: number, date issued, type, limitations, signature</span></div>' +
+        '<div class="fp-row"><span>Medical standards verified</span><span>Sex, date of birth, hair, eyes, height, weight, position title</span></div>' +
+        '<div class="fp-sec">Section I: Official Qualifications</div><div class="fp-row"><span>Type of equipment, size, special qualification</span><span>Date qualified, qualified at, name of examiner</span></div>' +
+        '<div class="fp-sec">Section II: Background and Experience</div><div class="fp-row"><span>Type of driving, additional licenses, number of other licenses</span><span>Satisfactory experience verified by</span></div>' +
+        '<div class="fp-sec">Section III: Performance Record (page 2)</div><div class="fp-row"><span>Date, credits, debits, type or nature, action taken</span><span>Verified by, signature, date</span></div></div>' +
+        '<div class="formprev"><div class="formprev-head"><b>DA Form 7931</b><span>Army Wheeled Vehicle (AWV) Operator Evaluation Score Sheet, JAN 2025, 4 pages</span></div>' +
+        '<div class="fp-row"><span>Rank / name of operator and unit</span><span>Rank / name of evaluator and unit</span></div>' +
+        '<div class="fp-row"><span>Vehicle type and model, trailer type</span><span>Type: initial, validation, sustainment. Date (YYYYMMDD)</span></div>' +
+        '<div class="fp-sec">PMCS Evaluation (GO / NO-GO)</div><div class="fp-row"><span>Prepare for inspection, before-operation inspection per -10 TM</span><span>Dispatch per Appendix F, AR 600-55</span></div>' +
+        '<div class="fp-sec">Vehicle Control Lanes (GO / NO-GO)</div><div class="fp-row"><span>Serpentine, stop within limits, right / left turns</span><span>Diminishing clearance, straight line backing (trailer)</span></div>' +
+        '<div class="fp-sec">Usual and Unusual Conditions (GO / NO-GO / N/A)</div><div class="fp-row"><span>Traffic, lanes, stops, turns, grades, crossings, behavior</span><span>Hills, ditches, rocks, obstacles, sand / mud / snow, water fording</span></div>' +
+        '<div class="fp-sec">Outcome</div><div class="fp-row"><span>License examiner / first line supervisor evaluation outcome report</span><span>Pass: 80%, 68 of 84 tasks</span></div></div>' +
+        '</div>' +
+        '<p class="sec-h" style="margin-top:22px">Official blank forms and regulations (Army Publishing Directorate)</p>' +
+        '<div class="form-links">' +
+        formLink(APD.da348, 'DA Form 348 (MAR 2025)', true) +
+        formLink(APD.da7931, 'DA Form 7931 (JAN 2025)', true) +
+        formLink(APD.da7932, 'DA Form 7932, tracked (APR 2025)', true) +
+        formLink(APD.da2404, 'DA Form 2404, PMCS worksheet (AUG 2026)', true) +
+        formLink(APD.ar600, 'AR 600-55 (25 Apr 2025)', false) +
+        formLink(APD.tc, 'TC 21-305-20, Wheeled Vehicle Operator', false) +
+        '</div>';
     } else if (id === 'memo') {
-      h = '<h3>' + esc(WORKFLOWS.memo.title) + '</h3><p class="sec-h">AR 25-50 style placeholder memo</p>' +
+      h = '<h3>' + esc(WORKFLOWS.memo.title) + ' <span class="cite">AR 25-50, Change 007</span></h3><p class="sec-h">AR 25-50 memorandum format with placeholders</p>' +
         '<pre class="tpl">' + phHTML(WORKFLOWS.memo.template) + '</pre>' +
         '<div class="copy-row"><button type="button" class="btn btn-dark" id="btn-copy-memo" data-help="copy-memo">Copy Placeholder Template</button>' +
-        '<span class="note" style="margin:0">Fill in real details only inside Army 365 / AVD.</span></div>';
+        '<span class="note" style="margin:0">Fill in real details only inside Army 365 / AVD. Use the unit letterhead from Army 365.</span></div>' +
+        '<div class="rules"><p class="sec-h">AR 25-50 format quick rules</p><div class="rules-grid">' +
+        '<span><b>Margins:</b> 1 inch, right margin not justified</span>' +
+        '<span><b>Office symbol:</b> 2nd line below the seal, ARIMS record number one space after it in parentheses, e.g. ISES-RM (25-50a)</span>' +
+        '<span><b>Date:</b> same line as office symbol, flush right (13 March 2026)</span>' +
+        '<span><b>Suspense:</b> S: bold, flush right, 2 lines above the date, only if a reply is due</span>' +
+        '<span><b>MEMORANDUM FOR:</b> 3rd line below office symbol</span>' +
+        '<span><b>SUBJECT:</b> 2nd line below address, uppercase, 10 words or less if possible</span>' +
+        '<span><b>Body:</b> 3rd line below subject. References in para 1, point of contact in last para</span>' +
+        '<span><b>Time:</b> military time, 4 digits, never the word "hours"</span>' +
+        '<span><b>Signature block:</b> centered, 5th line below authority line (or text)</span>' +
+        '<span><b>Encl:</b> flush left, same line as signature block. DISTRIBUTION: for more than 5 addressees</span>' +
+        '</div><div class="form-links" style="margin-top:12px">' + formLink(APD.ar25, 'AR 25-50, Preparing and Managing Correspondence (Change 007)', false) + '</div></div>';
     } else if (id === 'soldier') {
-      h = '<h3>' + esc(WORKFLOWS.soldier.title) + '</h3><div class="wf-two"><div><p class="sec-h">Standard checklist</p>' + checklistHTML('soldier') + '</div>' +
+      h = '<h3>' + esc(WORKFLOWS.soldier.title) + '</h3><div class="wf-two"><div><p class="sec-h">Standard checklist</p>' + checklistHTML('soldier') +
+        '<p class="sec-h" style="margin-top:16px">Soldier pulls the STP: IPPS-A steps</p><ol class="steps-list">' +
+        '<li>Log in at <b>https://hr.ippsa.army.mil/</b> (CAC / EAMS-A)</li>' +
+        '<li>Click the <b>My Soldier Talent Profile</b> tile</li>' +
+        '<li>Use <b>Front / Back</b> (upper left) to check both pages</li>' +
+        '<li>Click <b>Print</b> (upper right), then <b>Save as PDF</b></li></ol>' +
+        '<p class="note">Soldier bios follow the unit or NCOES format. There is no official DA biography form.</p>' +
+        '<div class="form-links">' + formLink(APD.da4856, 'DA Form 4856, Developmental Counseling (MAR 2023)', true) + '</div></div>' +
         '<div><p class="sec-h">Outreach message: request an STP from IPPS-A</p><pre class="tpl">' + phHTML(WORKFLOWS.soldier.message) + '</pre>' +
         '<div class="copy-row"><button type="button" class="btn btn-dark" id="btn-copy-outreach" data-help="copy-outreach">Copy Outreach Message</button></div></div></div>';
     } else if (id === 'new') {

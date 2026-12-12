@@ -259,3 +259,32 @@ body.touring .footer{padding-bottom:320px}
   *{transition:none !important;animation:none !important}
   html{scroll-behavior:auto}
 }
+
+/* Official forms */
+.cite{font-size:12.5px;font-weight:700;background:#e2e8f0;color:#334155;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
+.plain-list,.steps-list{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15.5px}
+.inactive-note{margin-top:14px;background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:10px 12px;font-size:14.5px;color:#78350f}
+.formprev-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.formprev{background:#fff;border:2px solid #334155;border-radius:12px;overflow:hidden;font-size:14px}
+.formprev-head{background:#1e293b;color:#fff;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.formprev-head b{font-size:17px}
+.formprev-head span{font-size:13px;color:#cbd5e1}
+.fp-sec{background:#e2e8f0;color:#0f172a;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding:5px 14px;border-top:1px solid #cbd5e1}
+.fp-row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0}
+.fp-row span{padding:7px 14px;border-right:1px dashed #cbd5e1}
+.fp-row span:last-child{border-right:0}
+.form-links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.form-link{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:10px 12px;text-decoration:none;color:#0f172a;transition:border-color .15s,box-shadow .15s}
+.form-link:hover{border-color:#2563eb;box-shadow:0 6px 16px rgba(15,23,42,.1)}
+.form-link-name{font-weight:700;font-size:15px;color:#1d4ed8}
+.xfa-badge,.flat-badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+.xfa-badge{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+.flat-badge{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.rules{margin-top:20px;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15px}
+.forms-strip{margin-top:26px;border-top:2px dashed #cbd5e1;padding-top:20px}
+.forms-strip h3{font-size:22px;margin-bottom:14px}
+.forms-grid{margin:0}
+.forms-list a{color:#14532d;font-weight:700}
+@media (max-width:1180px){.formprev-grid,.rules-grid{grid-template-columns:1fr}.form-links{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.form-links,.fp-row{grid-template-columns:1fr}}

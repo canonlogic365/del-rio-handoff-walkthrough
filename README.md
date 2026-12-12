@@ -13,8 +13,10 @@ This is a practice tool. It uses placeholders only and runs entirely in the brow
 
 1. **The Split:** In-Person Ops (Del Rio) vs. Remote Admin (Katelyn).
 2. **The 4-Box Pipeline:** `01_Drop_From_DelRio`, `02_Katelyn_Working`, `03_Ready_For_DelRio_Check`, `04_Submitted_Archive`. Click a box for details, or press **Simulate a Packet Moving Through All 4 Boxes**.
-3. **The 4 Workflows:** LI / LEI and Drivers Training packets (checklist), Ops Section tasking memos (copyable placeholder template), Soldier packets and IPPS-A STP outreach (checklist and copyable message), and New Program Drop (local demo form).
-4. **OPSEC / CUI boundary and the Monday 1-Item Test.**
+3. **The 4 Workflows:** LI / LE and Drivers Training packets (AR 600-55 Appendix L checklist, LI / LE prerequisites, DA Form 348 and DA Form 7931 previews, official download links), Ops Section tasking memos (AR 25-50 Change 007 format, copyable placeholder template, format quick rules), Soldier packets and IPPS-A STP outreach (checklist, IPPS-A STP pull steps, copyable message), and New Program Drop (local demo form).
+4. **OPSEC / CUI boundary and the Monday 1-Item Test**, plus an **Official Forms & CAC Boundary** strip.
+
+Official form PDFs are linked from the Army Publishing Directorate (armypubs.army.mil) and are not stored in this repo. `templates/SOURCES.md` lists every source. DA forms are XFA PDFs and need Adobe Acrobat Reader.
 
 ## Built-in help
 
