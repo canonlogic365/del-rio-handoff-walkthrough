@@ -1,42 +1,31 @@
-# Del Rio Handoff Walkthrough
+# Admin Handoff: Army 365 Teams Workspace Mockup
 
-A 3-minute, desktop-first interactive visual for walking SGT Del Rio through the workload handoff with Katelyn. Del Rio only has two actions: **Drop it** (Box 1) and **Check it** (Box 3).
+A training mockup of the all-in-one Microsoft Teams workspace Katelyn (SGT Wilcoxson) and SGT Del Rio can build in Army 365: one private channel with **Posts**, **Files**, and **Packet Tracker** tabs, plus a **Monday Setup Guide** that shows how to build it in 5 minutes.
 
-This is a practice tool. It uses placeholders only and runs entirely in the browser. Nothing is sent anywhere.
+Dummy data only. Runs entirely in the browser. Nothing is uploaded or sent anywhere. Real packets and Soldier data stay inside Army 365.
 
 ## Open it
 
-- **Live:** https://canonlogic365.github.io/del-rio-handoff-walkthrough/ (after GitHub Pages is enabled)
-- **Offline:** download the folder and double-click `index.html`. No install, no build step.
+- **Live:** https://canonlogic365.github.io/del-rio-handoff-walkthrough/
+- **Offline:** download the folder and open `index.html`. No install, no build step.
 
 ## What is in it
 
-1. **The Split:** In-Person Ops (Del Rio) vs. Remote Admin (Katelyn).
-2. **The 4-Box Pipeline:** `01_Drop_From_DelRio`, `02_Katelyn_Working`, `03_Ready_For_DelRio_Check`, `04_Submitted_Archive`. Click a box for details, or press **Simulate a Packet Moving Through All 4 Boxes**.
-3. **The 4 Workflows:** LI / LE and Drivers Training packets (AR 600-55 Appendix L checklist, LI / LE prerequisites, DA Form 348 and DA Form 7931 previews, official download links), Ops Section tasking memos (AR 25-50 Change 007 format, copyable placeholder template, format quick rules), Soldier packets and IPPS-A STP outreach (checklist, IPPS-A STP pull steps, copyable message), and New Program Drop (local demo form).
-4. **OPSEC / CUI boundary and the Monday 1-Item Test**, plus an **Official Forms & CAC Boundary** strip.
+- **Teams layout:** app rail (Activity, Chat, Teams, Planner, OneDrive), team **88M Ops & Admin Hub**, private channel **Admin Handoff (Katelyn & Del Rio)**.
+- **Live status strip:** KPI pills (Box 1 Waiting, Box 2 Working, Box 3 Ready for Del Rio, Completed Today) and a rolling Completed Projects ticker. Hover to pause. **View All Completed** lists everything archived.
+- **+ Form / Packet Intake:** drops a dummy packet into `01_Drop_From_DelRio`, posts a handoff card, adds a tracker card, and updates the strip.
+- **Posts:** handoff cards with one-click actions and a quick-reply composer.
+- **Files:** the 4 numbered folders with breadcrumbs. **Move to Next Box** walks a packet from Box 1 to Box 4.
+- **Packet Tracker:** board and table views of the same 4 boxes, with a Completed Projects summary.
+- **Monday Setup Guide:** 5 click-by-click steps with saved checkboxes and a **Copy Ground Rules Post** button.
+- **Role switcher:** SGT Del Rio (2 actions) or SGT Wilcoxson (remote admin) highlights whose action is whose.
+- **Start Guided Walkthrough:** 5 steps that switch tabs and spotlight the control. Each step has a play button.
 
-Official form PDFs are linked from the Army Publishing Directorate (armypubs.army.mil) and are not stored in this repo. `templates/SOURCES.md` lists every source. DA forms are XFA PDFs and need Adobe Acrobat Reader.
-
-## Built-in help
-
-- **Guided Tour:** starts automatically on first visit. Launch it any time with **Start Guided Tour**. Keys: Right arrow (next), Left arrow (back), Esc (skip).
-- **First-click popups:** the first time you click anything interactive, a short explainer shows **What this does** and **Try using it for**. Press **Got it** and it will not show again.
-- **First-Click Help: ON / OFF** toggles the popups.
-- **Reset for Monday Demo** clears the tour, the seen popups, and the demo queue, so you can test tonight and reset right before showing it.
-
-## OPSEC / CUI
-
-- Real Soldier data, STPs, GEARS screenshots, movement dates, vehicle counts, and unit taskings stay **inside Army 365 / AVD**.
-- This repo contains placeholders only (for example `[SOLDIER_NAME]`, `[REQUESTING_UNIT]`, `[VEHICLE_TYPE]`, `[DATES]`).
-- Do not type real names or mission details into the demo form.
-- Progress is saved only in your own browser (localStorage).
+The 4 boxes: `01_Drop_From_DelRio`, `02_Katelyn_Working`, `03_Ready_For_DelRio_Check`, `04_Submitted_Archive`.
 
 ## Files
 
 - `index.html`, `styles.css`, `app.js`: the whole app
 - `.github/workflows/pages.yml`: deploys the folder to GitHub Pages on every push to `main`
 
-## Enable GitHub Pages
-
-Repo **Settings > Pages > Build and deployment > Source: GitHub Actions**. The workflow then publishes the site.
+Demo packets live in memory only and reset on reload. Only the Monday guide checkboxes are saved (localStorage).
