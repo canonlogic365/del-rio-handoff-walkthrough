@@ -352,9 +352,11 @@
       h += '<div class="card gstep' + (g[i] ? ' done' : '') + '"><input type="checkbox" data-act="guide-check" data-i="' + i + '" id="gs' + i + '"' + (g[i] ? ' checked' : '') + ' aria-label="Mark step ' + (i + 1) + ' done"><div><h3><label for="gs' + i + '">Step ' + (i + 1) + ': ' + s.t + '</label> <span class="time">(about ' + s.time + ')</span></h3>' + s.body +
         (s.go ? '<button type="button" class="btn btn-sub btn-sm" data-act="tab" data-tab="' + s.go[0] + '">' + s.go[1] + '</button>' : '') + '</div></div>';
     });
-    h += '<div class="card diff"><h3>What is different in the real Army 365</h3><ul><li>Real Teams moves files by drag and drop, or Move to. The mockup uses a Move to Next Box button so you can rehearse the flow.</li><li>The Packet Tracker status in Lists is changed by hand (or automated later). Here it updates itself.</li><li>Pings are a normal @mention in Posts. The Activity bell lights up for the other person.</li></ul></div></div>';
+    h += '' + paCard() + '<div class="card diff"><h3>What is different in the real Army 365</h3><ul><li>Real Teams moves files by drag and drop, or Move to. The mockup uses a Move to Next Box button so you can rehearse the flow.</li><li>The Packet Tracker status in Lists is changed by hand (or automated later). Here it updates itself.</li><li>Pings are a normal @mention in Posts. The Activity bell lights up for the other person.</li></ul></div></div>';
     $('#panel-monday').innerHTML = h;
     var r = $('#rules-text'); if (r) r.textContent = RULES;
+    var pd = $('#pa-drop'); if (pd) pd.textContent = PA_DROP;
+    var pe = $('#pa-done'); if (pe) pe.textContent = PA_DONE;
   }
 
   function render() {
@@ -524,6 +526,7 @@
       case 'ticker-pause': var tk = $('#ticker'); tk.classList.toggle('paused'); t.setAttribute('aria-pressed', String(tk.classList.contains('paused'))); t.textContent = tk.classList.contains('paused') ? 'Resume ticker' : 'Pause ticker'; break;
       case 'fly-go': closeFlyout(); setTab(t.dataset.tab, t.dataset.tab === 'files' ? null : undefined); break;
       case 'copy-rules': copyRules(); break;
+      case 'copy-pa': copyText(PA_DROP, '#pa-copy-msg', 'Copied. Paste it into the Message box in Power Automate.'); break;
       case 'walk-start': showStep(0); break;
       case 'walk-open': showStep(wt.i); break;
       case 'walk-next': if (wt.i === STEPS.length - 1) closeWalk(); else showStep(wt.i + 1); break;
@@ -558,16 +561,31 @@
     $('#comp-text').value = '';
     ui.stickBottom = true; render();
   }
-  function copyRules() {
-    var msg = $('#copy-msg');
-    function ok() { msg.textContent = 'Copied. Paste it into Posts in Army 365.'; }
+  var PA_DROP = 'NEW PACKET IN BOX 1: [File name with extension] dropped into 01_Drop_From_DelRio. Ready for SGT Wilcoxson to pull into Box 2.';
+  var PA_DONE = 'COMPLETED / ARCHIVED: [File name with extension] moved to 04_Submitted_Archive.';
+  function paCard() {
+    return '<div class="card pa" id="pa-card"><h2>Optional Upgrade: Auto-Post Alerts with Power Automate (5 Minutes)</h2>' +
+      '<p class="pa-skip">Skip this if unit IT restricts Power Automate. The 4 folders and Packet Tracker tab work 100% without it.</p>' +
+      '<ol>' +
+      '<li>Open <b>Workflows</b> in Teams (or <b>Power Automate</b> inside Army 365) and click <span class="kbd">+ New flow</span>, then <span class="kbd">Automated cloud flow</span>.</li>' +
+      '<li>Choose the trigger <b>SharePoint - When a file is created (properties only)</b> and point it to the channel\'s SharePoint site, library <b>Documents</b>, and folder <b>Admin Handoff/01_Drop_From_DelRio</b>.</li>' +
+      '<li>Add the action <b>Microsoft Teams - Post message in a chat or channel</b>, then select your <b>Admin Handoff</b> channel (or Group Chat).</li>' +
+      '<li>Paste the message template below into the Message box. In Power Automate, replace <span class="kbd">[File name with extension]</span> with the <b>File name with extension</b> dynamic content from the trigger.<div class="rules-box" id="pa-drop"></div><button type="button" class="btn btn-primary" id="pa-copy" data-act="copy-pa">Copy Drop Alert Template</button> <span class="muted" id="pa-copy-msg" role="status"></span></li>' +
+      '<li>Save the flow, then duplicate it for <b>04_Submitted_Archive</b>, so every finished packet automatically posts to the channel feed. In the copy, point the trigger folder to <b>Admin Handoff/04_Submitted_Archive</b> and change the message to:<div class="rules-box" id="pa-done"></div></li>' +
+      '</ol>' +
+      '<p class="small">Tip: the copy button copies the template text exactly as shown.</p></div>';
+  }
+  function copyText(text, msgSel, okText) {
+    var msg = $(msgSel);
+    function ok() { msg.textContent = okText; }
     function fallback() {
-      var ta = document.createElement('textarea'); ta.value = RULES; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); ok(); } catch (err) { msg.textContent = 'Select the text above and copy it by hand.'; }
       document.body.removeChild(ta);
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(RULES).then(ok, fallback); else fallback();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
   }
+  function copyRules() { copyText(RULES, '#copy-msg', 'Copied. Paste it into Posts in Army 365.'); }
 
   /* ---------- init ---------- */
   $$('[data-ico]').forEach(function (el) { el.innerHTML = icon(el.dataset.ico); });
