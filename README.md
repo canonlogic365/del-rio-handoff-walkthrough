@@ -1,31 +1,37 @@
-# Admin Handoff: Army 365 Teams Workspace Mockup
+# Admin Handoff: Interactive Teams Walkthrough
 
-A training mockup of the all-in-one Microsoft Teams workspace Katelyn (SGT Wilcoxson) and SGT Del Rio can build in Army 365: one private channel with **Posts**, **Files**, and **Packet Tracker** tabs, plus a **Monday Setup Guide** that shows how to build it in 5 minutes.
+A practice copy of the **Admin Handoff** channel in Microsoft Teams (new Teams layout). SGT Del Rio can click through it before Monday and already know the workflow. Katelyn can switch to the admin view.
 
-Dummy data only. Runs entirely in the browser. Nothing is uploaded or sent anywhere. Real packets and Soldier data stay inside Army 365.
+**Live:** https://canonlogic365.github.io/del-rio-handoff-walkthrough/
 
-## Open it
+Synthetic dummy data only. No real names, units, forms, or Soldier data. Runs entirely in the browser. No trackers, no external scripts, nothing is uploaded or sent anywhere.
 
-- **Live:** https://canonlogic365.github.io/del-rio-handoff-walkthrough/
-- **Offline:** download the folder and open `index.html`. No install, no build step.
+## What it shows
 
-## What is in it
+- **Teams layout:** left app rail, Chat panel (filters, Copilot, Quick views, Drafts, Favorites, Chats, Teams and channels), team **Admin Handoff**, channel **Admin Handoff**.
+- **Tabs:** Posts, Shared, Notes, Packet Tracker, and a + icon, with Meet now and ... on the right.
+- **Posts:** an earlier post with a Lists card, then the pinned post **How This Channel Works** with the 6 ground-rule lines, reply box, reaction bar on hover, and a Post in channel button.
+- **Shared:** 4 color-coded folders. Click a folder, Upload a file, or use ... (More actions), Move to, pick folder, Move here.
+  - Red: Drop_From_DelRio (Box 1, urgent)
+  - Yellow: Katelyn_work-in-progress (Box 2)
+  - Green: Ready_For_DelRio_Check (Box 3)
+  - Blue: Submitted_Archive (Box 4)
+- **Notes:** an embedded OneNote page (optional shared scratchpad).
+- **Packet Tracker (Microsoft Lists):** columns Title, Packet Type, Box, Due Date, Notes, grouped by Box with live counts such as "Box : 3 Ready for Check (1)". Change an item's Box and it moves under the new heading.
 
-- **Teams layout:** app rail (Activity, Chat, Teams, Planner, OneDrive), team **88M Ops & Admin Hub**, private channel **Admin Handoff (Katelyn & Del Rio)**.
-- **Live status strip:** KPI pills (Box 1 Waiting, Box 2 Working, Box 3 Ready for Del Rio, Completed Today) and a rolling Completed Projects ticker. Hover to pause. **View All Completed** lists everything archived.
-- **+ Form / Packet Intake:** drops a dummy packet into `01_Drop_From_DelRio`, posts a handoff card, adds a tracker card, and updates the strip.
-- **Posts:** handoff cards with one-click actions and a quick-reply composer.
-- **Files:** the 4 numbered folders with breadcrumbs. **Move to Next Box** walks a packet from Box 1 to Box 4.
-- **Packet Tracker:** board and table views of the same 4 boxes, with a Completed Projects summary.
-- **Monday Setup Guide:** 5 click-by-click steps with saved checkboxes and a **Copy Ground Rules Post** button.
-- **Role switcher:** SGT Del Rio (2 actions) or SGT Wilcoxson (remote admin) highlights whose action is whose.
-- **Start Guided Walkthrough:** 5 steps that switch tabs and spotlight the control. Each step has a play button.
+## The walkthrough
 
-The 4 boxes: `01_Drop_From_DelRio`, `02_Katelyn_Working`, `03_Ready_For_DelRio_Check`, `04_Submitted_Archive`.
+- **Start walkthrough** is the big button on the first screen. The camera zooms in on each control, dims everything else, and lets you click the real-looking control to continue (or press Next).
+- **SGT Del Rio: your 2 jobs** (7 steps): find the channel, read the pinned post, Job 1 drop a file in the red Box 1 folder, Job 2 check the green Box 3 group in Packet Tracker.
+- **Katelyn (remote admin)** (9 steps): move a file with ... > Move to > folder > Move here, then change Box in the tracker.
+- Works on phone (390px wide) and desktop. The tour card sits at the bottom and never covers the highlighted control.
+
+## Honest notes
+
+- In real Teams the folders and the tracker are updated separately. Moving a file does not change the tracker. There is no auto-sync unless a Power Automate flow is added later (optional).
+- Demo data lives in memory only and resets on reload.
 
 ## Files
 
-- `index.html`, `styles.css`, `app.js`: the whole app
-- `.github/workflows/pages.yml`: deploys the folder to GitHub Pages on every push to `main`
-
-Demo packets live in memory only and reset on reload. Only the Monday guide checkboxes are saved (localStorage).
+- `index.html`, `styles.css`, `app.js`: the whole app. No build step. Open `index.html` to run offline.
+- `.github/workflows/pages.yml`: deploys the folder to GitHub Pages on every push to `main`.
